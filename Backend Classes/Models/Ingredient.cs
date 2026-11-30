@@ -11,7 +11,7 @@ public class Ingredient : IHasId
     {
         Name = name;
         Brand = brand;
-        Calories = calories;
+        CaloriesPer100g = calories;
         BarcodeId = barcodeId;
         ProteinPer100g = proteinPer100g;
         KulhydratPer100g = kulhydratPer100g;
