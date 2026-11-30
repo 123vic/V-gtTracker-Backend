@@ -21,7 +21,7 @@ public abstract class RepositoryBase<T> : IRepository<T> where T : class, IHasId
         return Data.TryGetValue(id, out T? item) ? item : null;
     }
 
-    public void Create(T t)
+    public virtual void Create(T t)
     {
         t.Id = GenerateId();
         Data.Add(t.Id, t);

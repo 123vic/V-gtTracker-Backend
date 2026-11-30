@@ -6,4 +6,6 @@ namespace Backend_Classes.Repositories;
 
 public class UserRepository<User>
 {
+
+
 }
