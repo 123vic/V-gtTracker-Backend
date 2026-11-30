@@ -32,15 +32,13 @@ public class OpenFoodFactsService : IOpenFoodFactsService
 
         var n = result.Product.Nutriments;
 
-        return new Ingredient
-        {
-            BarcodeId = barcode,
-            Name = result.Product.ProductName ?? "Ukendt produkt",
-            Brand = result.Product.Brands ?? "",
-            CaloriesPer100g = (int)Math.Round(n?.KcalPer100g ?? 0),
-            ProteinPer100g = n?.ProteinPer100g,
-            KulhydratPer100g = n?.KulhydratPer100g,
-            FedtPer100g = n?.FedtPer100g
-        };
+        return new Ingredient(
+            result.Product.ProductName ?? "Ukendt produkt",
+            result.Product.Brands ?? "",
+            (int)Math.Round(n?.KcalPer100g ?? 0),
+            barcode,
+            n?.ProteinPer100g,
+            n?.KulhydratPer100g,
+            n?.FedtPer100g);
     }
 }
