@@ -21,7 +21,7 @@ public class MockIngredientController : ControllerBase
     [ProducesResponseType(StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
     [HttpGet("barcode/{barcodeId}")]
-    public ActionResult<Ingredient> GetByBarcode([FromQuery] string barcode)
+    public ActionResult<Ingredient> GetByBarcode(string barcode)
     {
         Ingredient? ingredient = _repo.GetIngredient(barcode);
         if (ingredient == null) 
