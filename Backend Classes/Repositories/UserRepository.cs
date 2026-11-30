@@ -1,13 +1,14 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Text;
+using Backend_Classes.Interfaces;
 using Backend_Classes.Models;
 
 namespace Backend_Classes.Repositories;
 
-public class UserRepository : RepositoryBase<User>
+public class UserRepository : RepositoryBase<User>, IUserRepository
 {
-    public override void Create(User t)
+    public override User Create(User t)
     {
         User? test = Data.Select(x => x.Value).FirstOrDefault(x => x.Email == t.Email);
 
@@ -15,8 +16,8 @@ public class UserRepository : RepositoryBase<User>
         {
             throw new ArgumentException("User with email already exists");
         }
-        
-        base.Create(t);
+
+       return base.Create(t);
     }
 
 }
