@@ -6,7 +6,7 @@ using Microsoft.Identity.Client;
 
 namespace Backend_Classes.Models;
 
-public partial class User
+public partial class User : IHasId
 {
 
     public User() { }
