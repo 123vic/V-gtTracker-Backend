@@ -3,13 +3,17 @@ using System.Collections.Generic;
 using System.Text;
 using Backend_Classes.Interfaces;
 using Backend_Classes.Models;
+using Microsoft.EntityFrameworkCore;
 
 namespace Backend_Classes.Repositories;
 
 public class UserRepository : RepositoryBase<User>, IUserRepository
 {
+    
+
     public UserRepository()
     {
+       
     }
 
 
@@ -20,6 +24,7 @@ public class UserRepository : RepositoryBase<User>, IUserRepository
 
     public override User Create(User t)
     {
+        using DbContext context = CreateDbContext();
         User? test = Data.Select(x => x.Value).FirstOrDefault(x => x.Email == t.Email);
 
         if (test != null)
@@ -27,7 +32,12 @@ public class UserRepository : RepositoryBase<User>, IUserRepository
             throw new ArgumentException("User with email already exists");
         }
 
-       return base.Create(t);
+
+       User newUser = base.Create(t);
+       context.Add(newUser);
+       context.SaveChanges();
+       return newUser;
+
     }
 
 }
