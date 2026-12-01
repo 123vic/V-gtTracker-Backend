@@ -1,5 +1,6 @@
 ﻿using Backend_Classes.Interfaces;
 using Backend_Classes.Models;
+using Backend_Classes.Repositories;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 
@@ -9,13 +10,19 @@ namespace VægtTracker___Backend.Controllers;
 [ApiController]
 public class UserController : ControllerBase
 {
-    private IUserRepository _repo;
+    private UserRepository _repo;
 
-    public UserController(IUserRepository repo)
+    public UserController(UserRepository repo)
     {
         _repo = repo;
     }
 
+
+    [HttpGet]
+    public IEnumerable<User> Get()
+    {
+        return _repo.GetAllUsers();
+    }
 
     [ProducesResponseType(StatusCodes.Status201Created)]
     [ProducesResponseType(StatusCodes.Status400BadRequest)]

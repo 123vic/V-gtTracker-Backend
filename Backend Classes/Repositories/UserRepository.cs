@@ -8,6 +8,16 @@ namespace Backend_Classes.Repositories;
 
 public class UserRepository : RepositoryBase<User>, IUserRepository
 {
+    public UserRepository()
+    {
+    }
+
+
+    public IEnumerable<User> GetAllUsers()
+    {
+        return Data.Select(x => x.Value).ToList();
+    }
+
     public override User Create(User t)
     {
         User? test = Data.Select(x => x.Value).FirstOrDefault(x => x.Email == t.Email);
