@@ -29,15 +29,12 @@ public partial class WeightDBContext : DbContext
     {
         modelBuilder.Entity<SimpleIngredient>(entity =>
         {
-            entity.HasKey(e => e.Barcode).HasName("PK__SimpleIn__177800D26F4749A4");
+            entity.HasKey(e => e.Barcode).HasName("PK__tmp_ms_x__177800D228A94EE5");
 
-            entity.Property(e => e.Barcode)
-                .HasMaxLength(50)
-                .IsFixedLength();
+            entity.Property(e => e.Barcode).HasMaxLength(50);
             entity.Property(e => e.Name)
                 .IsRequired()
-                .HasMaxLength(50)
-                .IsFixedLength();
+                .HasMaxLength(50);
         });
 
         modelBuilder.Entity<User>(entity =>
@@ -47,16 +44,13 @@ public partial class WeightDBContext : DbContext
             entity.Property(e => e.Id).ValueGeneratedNever();
             entity.Property(e => e.Email)
                 .IsRequired()
-                .HasMaxLength(50)
-                .IsFixedLength();
+                .HasMaxLength(50);
             entity.Property(e => e.Name)
                 .IsRequired()
-                .HasMaxLength(50)
-                .IsFixedLength();
+                .HasMaxLength(50);
             entity.Property(e => e.Password)
                 .IsRequired()
-                .HasMaxLength(1000)
-                .IsFixedLength();
+                .HasMaxLength(1000);
         });
 
         OnModelCreatingPartial(modelBuilder);
