@@ -9,7 +9,7 @@ public interface IRepository<T> where T : class, IHasId
     Dictionary<int, T> Data { get; }
 
     T? GetItem(int id);
-    void Create(T t);
+    T Create(T t);
     bool Delete(int id);
     void Update(T t);
 }
