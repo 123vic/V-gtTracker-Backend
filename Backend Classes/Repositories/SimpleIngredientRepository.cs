@@ -13,16 +13,23 @@ public class SimpleIngredientRepository : ISimpleIngredientRepository
     public Dictionary<string, SimpleIngredient> Data { get; }
 
     public SimpleIngredientRepository()
+        : this(LoadIngredients())
+    {
+    }
+
+    internal SimpleIngredientRepository(IEnumerable<SimpleIngredient> ingredients)
     {
         Data = new Dictionary<string, SimpleIngredient>();
-
-        using DbContext context = CreateDbContext();
-        IQueryable<SimpleIngredient> set = context.Set<SimpleIngredient>();
-        List<SimpleIngredient> list = set.Cast<SimpleIngredient>().ToList<SimpleIngredient>();
-        foreach (SimpleIngredient item in list)
+        foreach (SimpleIngredient item in ingredients)
         {
             Data.Add(item.Barcode, item);
         }
+    }
+
+    private static List<SimpleIngredient> LoadIngredients()
+    {
+        using DbContext context = new WeightDBContext();
+        return context.Set<SimpleIngredient>().ToList();
     }
 
     public SimpleIngredient? GetItemByName(string name)
@@ -36,8 +43,4 @@ public class SimpleIngredientRepository : ISimpleIngredientRepository
         return Data.Select(x => x.Value); 
     }
 
-    private DbContext CreateDbContext()
-    {
-        return new WeightDBContext();
-    }
 }
