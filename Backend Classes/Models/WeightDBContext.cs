@@ -17,14 +17,29 @@ public partial class WeightDBContext : DbContext
     {
     }
 
+    public virtual DbSet<SimpleIngredient> SimpleIngredient { get; set; }
+
     public virtual DbSet<User> User { get; set; }
 
     protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
 #warning To protect potentially sensitive information in your connection string, you should move it out of source code. You can avoid scaffolding the connection string by using the Name= syntax to read it from configuration - see https://go.microsoft.com/fwlink/?linkid=2131148. For more guidance on storing connection strings, see https://go.microsoft.com/fwlink/?LinkId=723263.
-        => optionsBuilder.UseSqlServer("Data Source=tcp:jojserver.database.windows.net,1433;Initial Catalog=WeightDB;User ID=JonasBoyeJensen;Password=-y3GBpGWLFW.LXdduzUf;Trust Server Certificate=True");
+        => optionsBuilder.UseSqlServer("Data Source=jojserver.database.windows.net;Initial Catalog=WeightDB;Persist Security Info=True;User ID=JonasBoyeJensen;Password=-y3GBpGWLFW.LXdduzUf;Trust Server Certificate=True");
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
+        modelBuilder.Entity<SimpleIngredient>(entity =>
+        {
+            entity.HasKey(e => e.Barcode).HasName("PK__SimpleIn__177800D26F4749A4");
+
+            entity.Property(e => e.Barcode)
+                .HasMaxLength(50)
+                .IsFixedLength();
+            entity.Property(e => e.Name)
+                .IsRequired()
+                .HasMaxLength(50)
+                .IsFixedLength();
+        });
+
         modelBuilder.Entity<User>(entity =>
         {
             entity.HasKey(e => e.Id).HasName("PK__User__3214EC0781544023");
