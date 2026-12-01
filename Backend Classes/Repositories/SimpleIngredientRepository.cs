@@ -20,7 +20,7 @@ public class SimpleIngredientRepository : RepositoryBase<SimpleIngredient>, ISim
 
     public SimpleIngredient? GetItemByName(string name)
     {
-        return Data.Select(x => x.Value).Where(x => x.Navn == name).FirstOrDefault();
+        return Data.Select(x => x.Value).Where(x => x.Name == name).FirstOrDefault();
     }
 
     public IEnumerable<SimpleIngredient> GetAll()

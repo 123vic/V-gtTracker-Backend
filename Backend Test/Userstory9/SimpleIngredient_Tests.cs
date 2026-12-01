@@ -17,7 +17,7 @@ public class SimpleRepository_Test
         SimpleIngredient ingrediens = repo.GetItemByName("Jasminris");
 
         //Assert
-        Assert.Equal("Jasminris",ingrediens.Navn);
+        Assert.Equal("Jasminris",ingrediens.Name);
     }
 
 
