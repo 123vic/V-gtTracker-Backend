@@ -1,5 +1,6 @@
 ﻿using Backend_Classes.Interfaces;
 using Backend_Classes.Models;
+using Microsoft.EntityFrameworkCore;
 using System;
 using System.Collections.Generic;
 using System.Text;
@@ -14,6 +15,14 @@ public abstract class RepositoryBase<T> : IRepository<T> where T : class, IHasId
     public RepositoryBase()
     {
         Data = new Dictionary<int, T>();
+
+        using DbContext context = CreateDbContext();
+        IQueryable<T> set = context.Set<T>();
+        List<T> list = set.Cast<T>().ToList<T>();
+       foreach (T item in list)
+        {
+            Data.Add(item.Id, item);
+        }
     }
 
     public T? GetItem(int id)
@@ -21,10 +30,11 @@ public abstract class RepositoryBase<T> : IRepository<T> where T : class, IHasId
         return Data.TryGetValue(id, out T? item) ? item : null;
     }
 
-    public void Create(T t)
+    public virtual T Create(T t)
     {
         t.Id = GenerateId();
         Data.Add(t.Id, t);
+        return t;
     }
 
     public bool Delete(int id)
@@ -46,5 +56,10 @@ public abstract class RepositoryBase<T> : IRepository<T> where T : class, IHasId
     {
        newId++;
        return newId;
+    }
+
+    protected virtual DbContext CreateDbContext()
+    {
+        return new WeightDBContext();
     }
 }
