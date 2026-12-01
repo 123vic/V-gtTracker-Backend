@@ -40,6 +40,13 @@ namespace VægtTracker___Backend.Controllers
             return "value";
         }
 
+        [HttpGet("/search/{term}")]
+        public ActionResult<IEnumerable<SimpleIngredient>>
+            Search([FromQuery] string term)
+        {
+            return Ok(_repository.Search(term));
+        }
+
         // POST api/<SimpleIngredientController>
         [HttpPost]
         public void Post([FromBody] string value)

@@ -43,4 +43,13 @@ public class SimpleIngredientRepository : ISimpleIngredientRepository
         return Data.Select(x => x.Value); 
     }
 
+    public IEnumerable<SimpleIngredient> Search(string term)
+    {
+        return Data.Select(x => x.Value)
+            .Where(x => x.Name.Contains(term, StringComparison.OrdinalIgnoreCase))
+            .OrderBy(x => x.Name)
+            .Take(3)
+            .ToList();
+    }
+
 }
