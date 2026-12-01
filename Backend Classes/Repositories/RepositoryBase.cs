@@ -14,6 +14,8 @@ public abstract class RepositoryBase<T> : IRepository<T> where T : class, IHasId
 
     public RepositoryBase()
     {
+        Data = new Dictionary<int, T>();
+
         using DbContext context = CreateDbContext();
         IQueryable<T> set = context.Set<T>();
         List<T> list = set.Cast<T>().ToList<T>();
