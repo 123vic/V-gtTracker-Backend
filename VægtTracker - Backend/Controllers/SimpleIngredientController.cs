@@ -27,17 +27,24 @@ namespace VægtTracker___Backend.Controllers
 
         //GET 
 
-        [HttpGet("/getfood/{searchterm}")]
-        public SimpleIngredient Get(string searchterm) 
-        { 
-            return _repository.GetItemByName(searchterm);
-        }
+        //[HttpGet("/getfood/{searchterm}")]
+        //public SimpleIngredient Get(string searchterm) 
+        //{ 
+        //    return _repository.GetItemByName(searchterm);
+        //}
 
-        // GET api/<SimpleIngredientController>/5
-        [HttpGet("{id}")]
-        public string Get(int id)
+        //// GET api/<SimpleIngredientController>/5
+        //[HttpGet("{id}")]
+        //public string Get(int id)
+        //{
+        //    return "value";
+        //}
+
+        [HttpGet("search")]
+        public ActionResult<IEnumerable<SimpleIngredient>>
+            Search([FromQuery] string term)
         {
-            return "value";
+            return Ok(_repository.Search(term));
         }
 
         // POST api/<SimpleIngredientController>
