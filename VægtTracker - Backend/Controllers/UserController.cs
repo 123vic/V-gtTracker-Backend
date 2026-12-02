@@ -11,9 +11,9 @@ namespace VægtTracker___Backend.Controllers;
 [ApiController]
 public class UserController : ControllerBase
 {
-    private UserRepository _repo;
+    private IUserRepository _repo;
 
-    public UserController(UserRepository repo)
+    public UserController(IUserRepository repo)
     {
         _repo = repo;
     }
