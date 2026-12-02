@@ -47,7 +47,7 @@ public class UserRepository : RepositoryBase<User>, IUserRepository
             throw new ArgumentException("User with name already exists");
         }
         byte[] salt = new byte[256 / 8];
-        t.Password = hashPassword(t.Password, salt);
+        t.Password = hashPassword(t.Password);
 
         int newId = Data.Select(x => x.Key).DefaultIfEmpty(0).Max() + 1;
         t.Id = newId;
