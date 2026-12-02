@@ -23,8 +23,7 @@ namespace Backend_Classes.Models
                 return false; // User not found
             }
             // Hash the provided password with the same salt used for the stored password
-            string hashedPassword = _userRepository.hashPassword(password);
-            return hashedPassword == user.Password;
+            return user.Password == _userRepository.hashPassword(password);
         }
     }
 }
