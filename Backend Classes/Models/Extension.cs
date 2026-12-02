@@ -19,3 +19,16 @@ public partial class User : IHasId
    }
 
 }
+
+public partial class SimpleIngredient
+{
+    public SimpleIngredient() { }
+
+
+    public SimpleIngredient(string name, string barcode)
+    {
+        Name = name;
+        Barcode = barcode;
+    }
+
+}

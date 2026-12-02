@@ -7,5 +7,7 @@ namespace Backend_Classes.Interfaces
         SimpleIngredient? GetItemByName(string name);
 
         IEnumerable<SimpleIngredient> GetAll();
+
+        IEnumerable<SimpleIngredient> Search(string term);
     }
 }

@@ -1,4 +1,5 @@
-﻿using System;
+﻿using Backend_Classes.Models;
+using System;
 using System.Collections.Generic;
 using System.Text;
 
@@ -11,5 +12,5 @@ public interface IRepository<T> where T : class, IHasId
     T? GetItem(int id);
     T Create(T t);
     bool Delete(int id);
-    void Update(T t);
+    T Update(User T);
 }

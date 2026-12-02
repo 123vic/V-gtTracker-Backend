@@ -8,12 +8,12 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="10.0.15" />
     <PackageReference Include="MSTest" Version="4.0.2" />
   </ItemGroup>
 
   <ItemGroup>
     <ProjectReference Include="..\Backend Classes\Backend Classes.csproj" />
-    <ProjectReference Include="..\Backend Test\Backend Test.csproj" />
     <ProjectReference Include="..\VægtTracker - Backend\VægtTracker - Backend.csproj" />
   </ItemGroup>
 

@@ -1,30 +1,55 @@
 ﻿using Backend_Classes.Interfaces;
 using Backend_Classes.Models;
+using Microsoft.EntityFrameworkCore;
 using System;
 using System.Collections.Generic;
 using System.Text;
 
 namespace Backend_Classes.Repositories;
 
-public class SimpleIngredientRepository : RepositoryBase<SimpleIngredient>, ISimpleIngredientRepository
+public class SimpleIngredientRepository : ISimpleIngredientRepository
 {
+
+    public Dictionary<string, SimpleIngredient> Data { get; }
+
     public SimpleIngredientRepository()
+        : this(LoadIngredients())
     {
-        Create(new SimpleIngredient("Jasminris", "7340011352198"));
-        Create(new SimpleIngredient("Hakket oksekød", "4704310825600"));
-        Create(new SimpleIngredient("Hakket Tomat", "5700002404053"));
-        Create(new SimpleIngredient("Mezze penne rigate", "8001120721310"));
-        Create(new SimpleIngredient("Brown onions", "20175863"));
-        Create(new SimpleIngredient("Økologiske Hvidløg", "3000007029575"));
+    }
+
+    internal SimpleIngredientRepository(IEnumerable<SimpleIngredient> ingredients)
+    {
+        Data = new Dictionary<string, SimpleIngredient>();
+        foreach (SimpleIngredient item in ingredients)
+        {
+            Data.Add(item.Barcode, item);
+        }
+    }
+
+    private static List<SimpleIngredient> LoadIngredients()
+    {
+        using DbContext context = new WeightDBContext();
+        return context.Set<SimpleIngredient>().ToList();
     }
 
     public SimpleIngredient? GetItemByName(string name)
     {
-        return Data.Select(x => x.Value).Where(x => x.Name == name).FirstOrDefault();
+        return Data.Select(x => x.Value)
+            .FirstOrDefault(x => string.Equals(x.Name, name, StringComparison.OrdinalIgnoreCase));
     }
 
     public IEnumerable<SimpleIngredient> GetAll()
     {
-        return Data.Select(x => x.Value);   
+        return Data.Select(x => x.Value); 
     }
+
+    public IEnumerable<SimpleIngredient> Search(string term)
+    {
+        return Data.Select(x => x.Value)
+            .Where(x => x.Name.Contains(term, StringComparison.OrdinalIgnoreCase))
+            .OrderBy(x => x.Name)
+            .Take(3)
+            .ToList();
+    }
+
 }

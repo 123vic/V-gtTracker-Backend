@@ -17,14 +17,26 @@ public partial class WeightDBContext : DbContext
     {
     }
 
+    public virtual DbSet<SimpleIngredient> SimpleIngredient { get; set; }
+
     public virtual DbSet<User> User { get; set; }
 
     protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
 #warning To protect potentially sensitive information in your connection string, you should move it out of source code. You can avoid scaffolding the connection string by using the Name= syntax to read it from configuration - see https://go.microsoft.com/fwlink/?linkid=2131148. For more guidance on storing connection strings, see https://go.microsoft.com/fwlink/?LinkId=723263.
-        => optionsBuilder.UseSqlServer("Data Source=tcp:jojserver.database.windows.net,1433;Initial Catalog=WeightDB;User ID=JonasBoyeJensen;Password=-y3GBpGWLFW.LXdduzUf;Trust Server Certificate=True");
+        => optionsBuilder.UseSqlServer("Data Source=jojserver.database.windows.net;Initial Catalog=WeightDB;Persist Security Info=True;User ID=JonasBoyeJensen;Password=-y3GBpGWLFW.LXdduzUf;Trust Server Certificate=True");
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
+        modelBuilder.Entity<SimpleIngredient>(entity =>
+        {
+            entity.HasKey(e => e.Barcode).HasName("PK__tmp_ms_x__177800D228A94EE5");
+
+            entity.Property(e => e.Barcode).HasMaxLength(50);
+            entity.Property(e => e.Name)
+                .IsRequired()
+                .HasMaxLength(50);
+        });
+
         modelBuilder.Entity<User>(entity =>
         {
             entity.HasKey(e => e.Id).HasName("PK__User__3214EC0781544023");
@@ -32,16 +44,13 @@ public partial class WeightDBContext : DbContext
             entity.Property(e => e.Id).ValueGeneratedNever();
             entity.Property(e => e.Email)
                 .IsRequired()
-                .HasMaxLength(50)
-                .IsFixedLength();
+                .HasMaxLength(50);
             entity.Property(e => e.Name)
                 .IsRequired()
-                .HasMaxLength(50)
-                .IsFixedLength();
+                .HasMaxLength(50);
             entity.Property(e => e.Password)
                 .IsRequired()
-                .HasMaxLength(1000)
-                .IsFixedLength();
+                .HasMaxLength(1000);
         });
 
         OnModelCreatingPartial(modelBuilder);
