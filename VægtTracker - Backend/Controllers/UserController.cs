@@ -1,6 +1,7 @@
 ﻿using Backend_Classes.Interfaces;
 using Backend_Classes.Models;
 using Backend_Classes.Repositories;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 
@@ -17,7 +18,7 @@ public class UserController : ControllerBase
         _repo = repo;
     }
 
-
+    [Authorize]
     [HttpGet]
     public IEnumerable<User> Get()
     {
