@@ -5,6 +5,7 @@ using Microsoft.IdentityModel.Tokens;
 using System.IdentityModel.Tokens.Jwt;
 using System.Security.Claims;
 using System.Text;
+using Backend_Classes.Interfaces;   
 
 namespace VægtTracker___Backend.Controllers
 {
@@ -13,10 +14,14 @@ namespace VægtTracker___Backend.Controllers
     public class AuthController : ControllerBase
     {
         private readonly IConfiguration _config;
+        private readonly IUserRepository _userRepository;
+        private readonly Authenticator _authenticator;
 
-        public AuthController(IConfiguration config)
+        public AuthController(IConfiguration config, IUserRepository userRepository, Authenticator authenticator)
         {
             _config = config;
+            _userRepository = userRepository;
+            _authenticator = authenticator;
         }
 
         [HttpPost("login")]
@@ -24,7 +29,7 @@ namespace VægtTracker___Backend.Controllers
         {
             // 1. Validate the user (In a real scenario, check your database here)
             // Here we use a simple hardcoded check:
-            if (login.Email == "admin@example.com" && login.Password == "1234")
+            if (_authenticator.Authenticate(login.Email, login.Password))
             {
                 var token = GenerateJwtToken(login.Email);
                 return Ok(new { token });

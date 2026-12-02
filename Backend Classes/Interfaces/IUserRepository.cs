@@ -7,5 +7,9 @@ namespace Backend_Classes.Interfaces
         User Create(User t);
         bool Delete(int id);
         User Update(User T);
+        IEnumerable<User> GetAllUsers();
+        string hashPassword(string password, byte[] salt);
+
+
     }
 }

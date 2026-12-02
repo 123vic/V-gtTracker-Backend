@@ -1,0 +1,30 @@
+﻿using Backend_Classes.Interfaces;
+using System;
+using System.Collections.Generic;
+using System.Text;
+
+namespace Backend_Classes.Models
+{
+    public class Authenticator
+    {
+        private IUserRepository _userRepository;
+
+        public Authenticator(IUserRepository userRepository)
+        {
+            _userRepository = userRepository;
+        }
+
+        public bool Authenticate(string email, string password)
+        {
+            var user = _userRepository.GetAllUsers().FirstOrDefault(u => u.Email == email);
+            if (user == null)
+            {
+                return false; // User not found
+            }
+            // Hash the provided password with the same salt used for the stored password
+            byte[] salt = new byte[256 / 8];
+            string hashedPassword = _userRepository.hashPassword(password, salt);
+            return hashedPassword == user.Password;
+        }
+    }
+}
