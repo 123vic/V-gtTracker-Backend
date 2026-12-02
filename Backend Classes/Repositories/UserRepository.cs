@@ -10,11 +10,12 @@ namespace Backend_Classes.Repositories;
 
 public class UserRepository : RepositoryBase<User>, IUserRepository
 {
-    public string hashPassword(string password, byte[] salt)
+    private byte[] _salt = new byte[256 / 8];
+    public string hashPassword(string password)
     {
         string hashed = Convert.ToBase64String(KeyDerivation.Pbkdf2(
             password: password,
-            salt: salt,
+            salt: _salt,
             prf: KeyDerivationPrf.HMACSHA256,
             iterationCount: 10000,
             numBytesRequested: 32));

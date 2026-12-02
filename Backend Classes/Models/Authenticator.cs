@@ -9,6 +9,7 @@ namespace Backend_Classes.Models
     {
         private IUserRepository _userRepository;
 
+        
         public Authenticator(IUserRepository userRepository)
         {
             _userRepository = userRepository;
@@ -22,8 +23,7 @@ namespace Backend_Classes.Models
                 return false; // User not found
             }
             // Hash the provided password with the same salt used for the stored password
-            byte[] salt = new byte[256 / 8];
-            string hashedPassword = _userRepository.hashPassword(password, salt);
+            string hashedPassword = _userRepository.hashPassword(password);
             return hashedPassword == user.Password;
         }
     }
