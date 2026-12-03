@@ -15,6 +15,7 @@ public class MockIngredientRepository : RepositoryBase<Ingredient>
         Create(new Ingredient("Mezze penne rigate", "coop-test", 100, "8001120721310", 100, 100, 100));
         Create(new Ingredient("Brown onions", "coop-test", 100, "20175863", 100, 100, 100));
         Create(new Ingredient("Økologiske Hvidløg", "coop-test", 100, "3000007029575", 100, 100, 100));
+        //Hej Jonas
 
     }
 
