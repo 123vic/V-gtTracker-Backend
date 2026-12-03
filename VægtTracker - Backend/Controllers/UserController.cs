@@ -40,4 +40,32 @@ public class UserController : ControllerBase
             return BadRequest(ex.Message);
         }
     }
+    [ProducesResponseType(StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status404NotFound)]
+    [HttpDelete("DeleteUser")]
+    public ActionResult<bool> Delete(int id)
+    {
+        bool result = _repo.Delete(id);
+        if (!result)
+        {
+            return NotFound();
+        }
+        return Ok(result);
+    }
+
+    [ProducesResponseType(StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status400BadRequest)]
+    [HttpPut("UpdateUser")]
+    public ActionResult<User> Update(User updatedUser)
+    {
+        try
+        {
+            User result = _repo.Update(updatedUser);
+            return Ok(result);
+        }
+        catch (ArgumentException ex)
+        {
+            return BadRequest(ex.Message);
+        }
+    }
 }

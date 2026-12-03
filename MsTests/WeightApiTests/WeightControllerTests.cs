@@ -41,18 +41,18 @@ public class WeightControllerTests
     }
 
     [TestMethod]
-    public void GetWeight_ReturnererGemteVaegte()
+    public void GetWeight_ReturnererNyesteVaegt()
     {
         // Arrange
         var repo = new WeightRepository();
-        repo.Add(new Weight { Gram = 100 });
         var controller = new WeightController(repo);
+        controller.AddWeight(100);
 
         // Act
         var svar = controller.GetWeight() as OkObjectResult;
 
         // Assert
         Assert.IsNotNull(svar);
-        Assert.AreSame(repo.GetAll(), svar.Value);
+        Assert.AreEqual(100.0, svar.Value);
     }
 }

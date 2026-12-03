@@ -31,32 +31,22 @@ public abstract class RepositoryBase<T> : IRepository<T> where T : class, IHasId
     }
 
     public virtual T Create(T t)
-    {
-        t.Id = GenerateId();
+    { 
         Data.Add(t.Id, t);
         return t;
     }
 
-    public bool Delete(int id)
+    public virtual bool Delete(int id)
     {
         return Data.Remove(id);
     }
 
-    public void Update(T t)
+    public virtual T Update(User T)
     {
-        if (Data.ContainsKey(t.Id))
-        {
-            Data[t.Id] = t;
-        }
-    }
+        throw new NotImplementedException("Update method is not implemented in the base repository. Please implement it in the derived class.");
 
+    }   
 
-
-    private int GenerateId()
-    {
-       newId++;
-       return newId;
-    }
 
     protected virtual DbContext CreateDbContext()
     {
