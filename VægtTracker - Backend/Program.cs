@@ -32,6 +32,7 @@ builder.Services.AddCors(options =>
 builder.Services.AddSingleton<VaegtApi.WeightRepository>();
 builder.Services.AddSingleton<ISimpleIngredientRepository, SimpleIngredientRepository>();
 builder.Services.AddSingleton<UserRepository>();
+builder.Services.AddSingleton<MealRepository>();
 
 builder.Services.AddHttpClient<IOpenFoodFactsService, OpenFoodFactsService>(c =>
 {
