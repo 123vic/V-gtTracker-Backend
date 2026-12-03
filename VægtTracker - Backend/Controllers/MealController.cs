@@ -35,10 +35,7 @@ namespace VægtTracker___Backend.Controllers
         }
 
         [HttpDelete("{id}")]
-        public IActionResult Delete(int id)
-        {
-            _repo.Delete(id);
-            return Ok();
-        }
+        public ActionResult Delete(int id, [FromQuery] int userId)
+        => _repo.Delete(id, userId) ? Ok() : NotFound();
     }
 }

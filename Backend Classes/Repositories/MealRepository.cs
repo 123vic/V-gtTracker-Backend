@@ -18,7 +18,7 @@ public class MealRepository : RepositoryBase<Meal>
     }
 
     public override Meal Create(Meal meal)
-    { 
+    {
         using DbContext context = CreateDbContext();
 
         meal.Id = 0;
@@ -57,17 +57,10 @@ public class MealRepository : RepositoryBase<Meal>
         Data[existingMeal.Id] = existingMeal;
         return existingMeal;
     }
-    public override bool Delete(int id)
+    public bool Delete(int id, int userId)
     {
-        using DbContext context = CreateDbContext();
-
         Meal? meal = Data.GetValueOrDefault(id);
-        if (meal == null)
-        {
-            return false;
-        }
-        context.Remove(meal);
-        context.SaveChanges();
-        return base.Delete(id);
+        if (meal == null || meal.UserId != userId) return false;
+        return Delete(id);
     }
 }
