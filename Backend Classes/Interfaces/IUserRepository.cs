@@ -9,6 +9,7 @@ namespace Backend_Classes.Interfaces
         User Update(User T);
         IEnumerable<User> GetAllUsers();
         string hashPassword(string password);
+        public User GetUserByEmail(string email);
 
 
     }

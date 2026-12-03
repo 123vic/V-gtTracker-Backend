@@ -103,4 +103,9 @@ public class UserRepository : RepositoryBase<User>, IUserRepository
         return true;
     }
 
+    public User GetUserByEmail(string email)
+    {
+        return Data.Select(x => x.Value).FirstOrDefault( x=> x.Email==email);
+    }
+
 }

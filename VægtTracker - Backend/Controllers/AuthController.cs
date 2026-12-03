@@ -31,8 +31,11 @@ namespace VægtTracker___Backend.Controllers
             // Here we use a simple hardcoded check:
             if (_authenticator.Authenticate(login.Email, login.Password))
             {
+                User user = _userRepository.GetUserByEmail(login.Email);
+                string username = user.Name;
+                string email = user.Email;
                 var token = GenerateJwtToken(login.Email);
-                return Ok(new { token });
+                return Ok(new { token, username, email });
             }
 
             return Unauthorized("Invalid email or password.");
