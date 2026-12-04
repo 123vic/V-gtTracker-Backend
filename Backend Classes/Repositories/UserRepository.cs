@@ -10,11 +10,12 @@ namespace Backend_Classes.Repositories;
 
 public class UserRepository : RepositoryBase<User>, IUserRepository
 {
-    public string hashPassword(string password, byte[] salt)
+    private byte[] _salt = new byte[256 / 8];
+    public string hashPassword(string password)
     {
         string hashed = Convert.ToBase64String(KeyDerivation.Pbkdf2(
             password: password,
-            salt: salt,
+            salt: _salt,
             prf: KeyDerivationPrf.HMACSHA256,
             iterationCount: 10000,
             numBytesRequested: 32));
@@ -46,7 +47,7 @@ public class UserRepository : RepositoryBase<User>, IUserRepository
             throw new ArgumentException("User with name already exists");
         }
         byte[] salt = new byte[256 / 8];
-        t.Password = hashPassword(t.Password, salt);
+        t.Password = hashPassword(t.Password);
 
         int newId = Data.Select(x => x.Key).DefaultIfEmpty(0).Max() + 1;
         t.Id = newId;
@@ -100,6 +101,11 @@ public class UserRepository : RepositoryBase<User>, IUserRepository
         context.Remove(user);
         context.SaveChanges();
         return true;
+    }
+
+    public User GetUserByEmail(string email)
+    {
+        return Data.Select(x => x.Value).FirstOrDefault( x=> x.Email==email);
     }
 
 }
